@@ -19,6 +19,16 @@ def _load():
         pass
 
 
+@api.get("/health")
+def health():
+    return {"ok": True}
+
+
+@api.get("/version")
+def version():
+    return {"version": "0.3.0", "abstain_thr": ABSTAIN_THR}
+
+
 @api.post("/classify")
 async def classify(file: UploadFile = File(...), abstain_thr: float = Form(ABSTAIN_THR)):
     with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
