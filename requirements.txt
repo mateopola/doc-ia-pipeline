@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+scikit-learn
+joblib
+pydantic
+pdfminer.six
+pymupdf
+pytesseract
+opencv-python-headless
+numpy
+pandas
+python-multipart
+camelot-py[cv]

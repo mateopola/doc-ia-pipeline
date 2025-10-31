@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  docai:
+    build: .
+    container_name: doc-ia
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+      - ./scripts:/app/scripts
+    environment:
+      - MODEL_PATH=/app/data/models/classifier.joblib
+      - OCR_LANG=spa
+      - ABSTAIN_THR=0.85
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
